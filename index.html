@@ -11,10 +11,22 @@
   <input type="text" id="memoInput" placeholder="教材や締切（Enterで追加）" onkeydown="if(event.key === 'Enter') addTask()">
   <ul id="taskList"></ul>
   <script>
-    function addTask() {
-      const input = document.getElementById("taskInput");
-      const memo = document.getElementById("memoInput");
-      if (input.value.trim() === "") return;
+    function saveTask() {
+      const tasks = [];
+      document.querySelectorAll("#taskList li").forEach(function(li){
+        const checkbox = li.querySelector("input[type='checkbox']");
+        const title = li.querySelector("strong").textContent;
+        const memo = li.querySelector("small").textContent;
+        tasks.push({
+          title: title,
+          memo: memo,
+          checked: checkbox.checked 
+        });
+      });
+      localStorage.setItem("myTodoTasks", HSON.stringify("taskList");
+    }
+    
+        
 
         const li = document.createElement("li");
       const taskList = document.getElementById("taskList");
