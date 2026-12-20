@@ -25,41 +25,34 @@
       });
       localStorage.setItem("myTodoTasks", HSON.stringify("taskList");
     }
-    
-        
 
-        const li = document.createElement("li");
+    function createTaskElement(title, memo, isChecked) {
+      const li = document.createElement("li");
       const taskList = document.getElementById("taskList");
 
       const checkbox = document.createElement("input");
       checkbox.type = "checkbox";
-      checkbox.onchange = function() {
-      if (checkbox.checked){
-      li.style.textDecoration = "line−through";
-      li.style.color = "green";
-      taskList.appendChild(li);
-      } else {
-        li.style.textDecoration = "none";
-        li.style.color = "black" ;
-    }
-    };
+      checkbox.checked = isChecked;
 
-    li.appendChild(checkbox);
-    const textDiv = document.createElement("div");
-      textDiv.innerHTML = "<strong>" + input.value + "</strong><br><small style='color: green;'>" + memo.value + "</small>";
-
-      li.appendChild(textDiv);
-      taskList.appendChild(li);
-
-      input.value = "";
-      memo.value = "";
-      input.focus();
-    }
-    document.body.onclick = function(e) {
-      if (e.target.tagName !== "INPUT" && e.target.tagName !== "BUTTON") {
-        document.getElementById("taskInput").focus();
+      if (isChecked) {
+        li.style.textDecoration = "line-theough";
+        li.style.color = "black";
       }
-    };
+
+      checkbox.onchange = function() {
+        if(checkbox.checked){
+          li.style.textDecoration = "line-through";
+          li.style.color = "green";
+          taskList.appendChild(li);
+        } else {
+          li.style.textDecoration = "none";
+          li.style.color = "bule";
+        }
+        saveTasks();
+      };
+
+      
+          
   </script>
 </body>
 </html>
