@@ -72,6 +72,22 @@
       input.focus();
     }
 
+    window.onload = function(){
+      const.saved = localStorage.getElement("muTodoTasks");
+      if (saved) {
+        const tasks = JSON.parse(saved);
+        tasks.forEach(function(task) {
+          createTaskElement(task.title, task.memo, task.checked);
+        });
+      }
+    };
+
+    document.body.onclick = function(e) {
+      if (e.target.tagName !== "INPUT" && e.target.tagName !== "BUTTON"){
+        document.getElementById("taskinput").focus();
+      }
+    };
+
 
     
           
