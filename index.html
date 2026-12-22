@@ -11,7 +11,7 @@
   <input type="text" id="memoInput" placeholder="教材や締切（Enterで追加）" onkeydown="if(event.key === 'Enter') addTask()">
   <ul id="taskList"></ul>
   <script>
-    function saveTask() {
+    function saveTasks() {
       const tasks = [];
       document.querySelectorAll("#taskList li").forEach(function(li){
         const checkbox = li.querySelector("input[type='checkbox']");
@@ -23,7 +23,7 @@
           checked: checkbox.checked 
         });
       });
-      localStorage.setItem("myTodoTasks", HSON.stringify("taskList");
+      localStorage.setItem("myTodoTasks", JSON.stringify("tasks");
     }
 
     function createTaskElement(title, memo, isChecked) {
@@ -35,7 +35,7 @@
       checkbox.checked = isChecked;
 
       if (isChecked) {
-        li.style.textDecoration = "line-theough";
+        li.style.textDecoration = "line-through";
         li.style.color = "black";
       }
 
@@ -46,13 +46,13 @@
           taskList.appendChild(li);
         } else {
           li.style.textDecoration = "none";
-          li.style.color = "bule";
+          li.style.color = "blue";
         }
         saveTasks();
       };
 
-      const textDiv = document.createrlement("div");
-      texyDiv.innerHTML = "<strong>" + title + "</strong><br><small style='color: purple;'>" + memo +"</small>";
+      const textDiv = document.createElement("div");
+      textDiv.innerHTML = "<strong>" + title + "</strong><br><small style='color: purple;'>" + memo +"</small>";
 
       li.appendChild(checkbox);
       li.appendChild(textDiv);
@@ -73,7 +73,7 @@
     }
 
     window.onload = function(){
-      const.saved = localStorage.getElement("muTodoTasks");
+      const saved = localStorage.getItem("myTodoTasks");
       if (saved) {
         const tasks = JSON.parse(saved);
         tasks.forEach(function(task) {
@@ -84,12 +84,9 @@
 
     document.body.onclick = function(e) {
       if (e.target.tagName !== "INPUT" && e.target.tagName !== "BUTTON"){
-        document.getElementById("taskinput").focus();
+        document.getElementById("taskInput").focus();
       }
     };
-
-
-    
           
   </script>
 </body>
