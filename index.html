@@ -36,23 +36,23 @@
 
       if (isChecked) {
         li.style.textDecoration = "line-through";
-        li.style.color = "black";
+        li.style.color = "#244B78";
       }
 
       checkbox.onchange = function() {
         if(checkbox.checked){
           li.style.textDecoration = "line-through";
-          li.style.color = "green";
+          li.style.color = "#8EADD0";
           taskList.appendChild(li);
         } else {
           li.style.textDecoration = "none";
-          li.style.color = "blue";
+          li.style.color = "#244B78";
         }
         saveTasks();
       };
 
       const textDiv = document.createElement("div");
-      textDiv.innerHTML = "<strong>" + title + "</strong><br><small style='color: purple;'>" + memo +"</small>";
+      textDiv.innerHTML = "<strong>" + title + "</strong><br><small style='color: #5686B8;'>" + memo +"</small>";
 
       li.appendChild(checkbox);
       li.appendChild(textDiv);
