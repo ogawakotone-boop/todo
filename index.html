@@ -51,7 +51,29 @@
         saveTasks();
       };
 
-      
+      const textDiv = document.createrlement("div");
+      texyDiv.innerHTML = "<strong>" + title + "</strong><br><small style='color: purple;'>" + memo +"</small>";
+
+      li.appendChild(checkbox);
+      li.appendChild(textDiv);
+      taskList.appendChild(li);
+    }
+
+    function addTask(){
+      const input = document.getElementById("taskInput");
+      const memo = document.getElementById("memoInput");
+      if (input.value.trim() === "") return;
+
+      createTaskElement(input.value, memo.value, false);
+      saveTasks();
+
+      input.value ="";
+      memo.value ="";
+      input.focus();
+    }
+
+
+    
           
   </script>
 </body>
