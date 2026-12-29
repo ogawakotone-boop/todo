@@ -44,13 +44,17 @@
     <div class="lists-container" id="listContainer"></div>
   <script>
     let todoData=JSON.parse(localStrage.getItem('studyTodoV2'))||[
-      {id:1,title:'英語・単語帳',tasks:[],memo:''}
+      {id:1,title:'（例）青チャート',tasks:[],memo:''}
       ];
     consst mainTitleInput = document.getElementById('ain-title');
     mainTitleInput.value = localStorage.getItem('studyMainTitle')||'todoリスト';
     mainTitleInput,addEventListener('input',()=>{
       localStrorge.setItem('studyMainTitle',mainTitleInput.value);
+localStorage.setItem('studyTodoV2',JSON.stringify(todoData));
+    }
 
+    function getDueClass(dateStr) {
+      
       
 
       
