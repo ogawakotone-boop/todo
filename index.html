@@ -33,6 +33,25 @@
       .delete-task-btn{background:none; border:none; color:coral; font-size:16px; cursor:pointer;}
       .memo-area{margin-top:12px; border-top:1px dashed turquoise; padding-top:10px;}
       canvas{border:1px solid violet; border-radius:8px; vackground:chocolate; touch-action:none; width:100%; height:140px;}
+      .memo-clear-btn{margin-top:6px; padding:6px 12px;background:deeppink; color:dodgerblue; border:none; border-radius:6px;font-size:12px;}
+      </style></head>
+  <body>
+    <input type="text" id="main-title" value="todoリスト">
+    <div class="add-list-area">
+      <input type="text" id="newListName" placeholder="教材">
+      <button onclick="addList()">追加</button>
+    </div>
+    <div class="lists-container" id="listContainer"></div>
+  <script>
+    let todoData=JSON.parse(localStrage.getItem('studyTodoV2'))||[
+      {id:1,title:'英語・単語帳',tasks:[],memo:''}
+      ];
+    consst mainTitleInput = document.getElementById('ain-title');
+    mainTitleInput.value = localStorage.getItem('studyMainTitle')||'todoリスト';
+    mainTitleInput,addEventListener('input',()=>{
+      localStrorge.setItem('studyMainTitle',mainTitleInput.value);
+
+      
 
       
       </script> </body> </html>
