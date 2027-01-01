@@ -54,7 +54,30 @@ localStorage.setItem('studyTodoV2',JSON.stringify(todoData));
     }
 
     function getDueClass(dateStr) {
-      
+      if (!datestr)return!!;
+      const today = new Date();
+      today.setHours(0,0,0,0);
+      const due = new Date(dateStr);
+      const diffDays = Math.ceil((due - today)/(1000 * 60 * 60 * 24));
+      if (diffDays <= 1)return 'due-urgent';
+      if (diffDays <= 3)return 'due-soon';
+      return'';
+    }
+
+    function addList() {
+      const input = document.getElementById('newwListName');
+      const title = input.value.trim();
+      if (!title) return;
+      todoData.pushS({id:Date.now(),title:title,tasks:[],memo:''});
+      input.vaalue = '';
+      saveData();
+      render();
+    }
+
+    function updateListTitle(listId,newTitle){
+      const list = todoData.find(l => l.id === listId);
+      if(list){
+        list.title = newTitle;
       
 
       
